@@ -1,0 +1,37 @@
+/*
+Theme Name: yon
+Theme URI: 
+Author: ik
+Author URI:
+Description: Tema HTML5/Bootstrap su base blankslate.
+Version: 1.1
+License: GNU General Public License
+License URI: https://www.gnu.org/licenses/gpl.html
+Tags: 
+Text Domain: yon
+
+yon WordPress Theme © 2011-2014 TidyThemes
+yon is distributed under the terms of the GNU GPL
+
+*/
+body {
+	font-family: 'Lato', sans-serif;
+	color: #000000;
+	font-size: 12px;
+	background-color: #ffffff;
+}
+
+/* h1, h2, h3, h4, h5, h6 {
+} */
+.wrap-testata, #sidebar, #footer {
+display: none;
+}
+
+.piedipagina {
+	display: block;
+}
+
+a, a:visited {
+	color: #000000;
+	text-decoration: underline;
+}

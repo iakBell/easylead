@@ -1,0 +1,161 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              DRIVE CLOUDFLARE R2 - GUIDA INSTALLAZIONE RAPIDA               ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📦 STEP 1: CREA UN ACCOUNT CLOUDFLARE R2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vai su: https://dash.cloudflare.com/
+2. Accedi al tuo account Cloudflare
+3. Vai su: R2 > Overview
+4. Crea un nuovo bucket (se non ne hai già uno)
+5. Vai su: R2 > Manage R2 API Tokens
+6. Crea un nuovo API Token con permessi:
+   - Object Read & Write
+   - Object List
+   - Object Delete
+
+IMPORTANTE: Salva subito l'Access Key ID e il Secret Access Key!
+Non potrai più vedere il Secret Access Key dopo la creazione.
+
+
+⚙️ STEP 2: CONFIGURA functions.php
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Apri: functions.php
+
+Aggiungi queste 2 righe (vicino all'inizio del file):
+
+    require_once(get_template_directory() . '/includes/s3-custom-post-types.php');
+    require_once(get_template_directory() . '/includes/s3-rewrite-rules.php');
+
+Salva il file.
+
+
+🔑 STEP 3: CONFIGURA CREDENZIALI CLOUDFLARE R2
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Apri: s3-config.php
+
+Compila le tue credenziali Cloudflare R2:
+
+    define('S3_ENABLED', true);                    // ⚠️ IMPORTANTE: Imposta a true
+    define('S3_ACCESS_KEY', 'LA_TUA_ACCESS_KEY');   // R2 Access Key ID
+    define('S3_SECRET_KEY', 'LA_TUA_SECRET_KEY');   // R2 Secret Access Key
+    define('S3_BUCKET_NAME', 'nome-bucket');       // Nome del bucket R2
+
+Per l'endpoint, hai due opzioni:
+
+OPZIONE 1 - Usa l'endpoint completo:
+    define('S3_ENDPOINT', 'https://abc123def456.r2.cloudflarestorage.com');
+    // Trova il tuo Account ID in: Cloudflare Dashboard > R2 > Overview
+
+OPZIONE 2 - Usa solo l'Account ID (il sistema costruirà l'endpoint):
+    define('S3_ACCOUNT_ID', 'abc123def456');
+    // Lascia S3_ENDPOINT vuoto
+
+Salva il file.
+
+
+📄 STEP 4: CREA LA PAGINA WORDPRESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vai in WordPress Admin
+2. Clicca su: Pagine > Aggiungi Pagina
+3. Titolo: "Drive S3"
+4. Nella sidebar destra, sotto "Attributi pagina":
+   Template: Seleziona "elenco drive s3"
+5. Clicca: Pubblica
+
+
+🔄 STEP 5: FLUSH REWRITE RULES (SOLO UNA VOLTA)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Apri: includes/s3-rewrite-rules.php
+
+Trova questa riga (verso la fine del file):
+
+    // add_action('init', 's3_drive_activate_rewrite_rules');
+
+DECOMMENTA la riga (rimuovi //) :
+
+    add_action('init', 's3_drive_activate_rewrite_rules');
+
+Salva e RICARICA qualsiasi pagina del sito (una volta sola).
+
+Poi RICOMMENTA la riga (rimetti //):
+
+    // add_action('init', 's3_drive_activate_rewrite_rules');
+
+Salva di nuovo.
+
+
+✅ STEP 6: VERIFICA FUNZIONAMENTO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Vai alla pagina che hai creato: /drive-s3/ (o il tuo slug)
+2. Dovresti vedere: "Drive S3" con badge verde "S3 Attivo"
+3. Clicca sul pulsante verde con icona cartella per creare la prima cartella
+4. Clicca sul pulsante verde con icona file per caricare un file
+
+
+🐛 PROBLEMI COMUNI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ "S3 Non Configurato" (badge arancione)
+   → Verifica s3-config.php: S3_ENABLED deve essere true
+   → Verifica che S3_ACCESS_KEY e S3_SECRET_KEY siano compilati
+   → Verifica che S3_BUCKET_NAME sia corretto
+   → Verifica che S3_ENDPOINT o S3_ACCOUNT_ID siano compilati
+
+❌ "Access Denied" o "403 Forbidden"
+   → Verifica che le credenziali siano corrette
+   → Verifica che l'API Token abbia i permessi corretti:
+     - Object Read & Write
+     - Object List
+     - Object Delete
+   → Verifica che il bucket esista e sia accessibile
+
+❌ "Endpoint non valido" o errori di connessione
+   → Verifica che S3_ENDPOINT sia nel formato corretto:
+     https://<account-id>.r2.cloudflarestorage.com
+   → Oppure verifica che S3_ACCOUNT_ID sia compilato correttamente
+   → Verifica la connessione internet
+
+❌ Pagina 404 quando carichi file
+   → Hai fatto lo STEP 5 (flush rewrite rules)?
+   → Riprova: vai in Impostazioni > Permalink e clicca Salva
+
+❌ File non si carica
+   → Verifica dimensione file < 100MB (modificabile in s3-config.php)
+   → Verifica tipo file consentito
+   → Verifica upload_max_filesize in php.ini
+   → Attiva S3_DEBUG in s3-config.php per vedere errori dettagliati
+
+
+📚 DOCUMENTAZIONE COMPLETA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Leggi: S3-DRIVE-README.md per:
+- Configurazioni avanzate
+- Troubleshooting dettagliato
+- Personalizzazioni
+
+
+🔧 CARATTERISTICHE TECNICHE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Utilizza chiamate HTTP dirette (no Composer, no dipendenze esterne)
+✅ Compatibile con API S3 (AWS Signature Version 4)
+✅ Supporta Cloudflare R2 nativamente
+✅ URL firmati temporanei per sicurezza
+✅ Upload, download, eliminazione e listing file
+✅ Metadati personalizzati
+
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  INSTALLAZIONE COMPLETATA CON SUCCESSO!                      ║
+║                  Buon lavoro con Drive Cloudflare R2! 🚀                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝

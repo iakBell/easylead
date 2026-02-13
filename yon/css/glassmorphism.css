@@ -1,0 +1,403 @@
+/* Glassmorphism Styles - Custom Overrides */
+
+/* .btn-verde con effetto glassmorphism semplificato */
+.btn-verde,
+.btn-verde:visited {
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(67, 200, 47, 0.85) 0%, rgba(76, 175, 80, 0.9) 100%) !important; /* Verde vivido e lucido */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 100px;
+  padding: 4px 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 
+              0 1px 3px rgba(0, 0, 0, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Effetto hover per .btn-verde */
+.btn-verde:hover,
+.btn-verde:active {
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(67, 200, 47, 0.95) 0%, rgba(76, 175, 80, 1) 100%) !important; /* Verde ancora più vivido */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 100px;
+  padding: 4px 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 
+              0 2px 4px rgba(0, 0, 0, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Effetto focus per accessibilità */
+.btn-verde:focus {
+  outline: 2px solid rgba(67, 200, 47, 0.7);
+  outline-offset: 2px;
+}
+
+/* Pattern a righe diagonali 45° e -45° che formano rombi glassmorphism per body */
+body {
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      rgba(137, 137, 137, 0.08) 0px,
+      rgba(137, 137, 137, 0.08) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(137, 137, 137, 0.08) 0px,
+      rgba(137, 137, 137, 0.08) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(137, 137, 137, 0.06) 0px,
+      rgba(137, 137, 137, 0.06) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(137, 137, 137, 0.06) 0px,
+      rgba(137, 137, 137, 0.06) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Glassmorphism per offcanvas */
+.offcanvas {
+  background: rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: -2px 0 20px rgba(0, 0, 0, 0.3),
+              inset 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.offcanvas-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem 1.5rem;
+}
+
+.offcanvas-body {
+  padding: 1rem 1.5rem;
+}
+
+/* Glassmorphism per .singolo-lead */
+.singolo-lead {
+  background: rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1),
+              0 2px 4px rgba(0, 0, 0, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  transition: all 0.3s ease;
+}
+
+.singolo-lead:hover {
+  background: rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15),
+              0 3px 6px rgba(0, 0, 0, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transform: translateY(-2px);
+}
+
+/* Glassmorphism per bottoni in .singolo-lead > .position-absolute - mantengono i colori originali più vividi */
+.singolo-lead > .position-absolute button,
+.singolo-lead > .position-absolute .btn,
+.singolo-lead > .position-absolute a.btn,
+.singolo-lead > .position-absolute [class*="bottoncino"],
+.singolo-lead > .position-absolute [class*="btn-"] {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 
+              0 1px 3px rgba(0, 0, 0, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Bottoncino verde - mantiene il verde originale più vivido */
+.singolo-lead > .position-absolute .bottoncino-verde,
+.singolo-lead > .position-absolute [class*="bottoncino-verde"] {
+  background: linear-gradient(135deg, rgba(97, 187, 45, 0.85) 0%, rgba(97, 187, 45, 0.9) 100%) !important;
+}
+
+.singolo-lead > .position-absolute .bottoncino-verde:hover,
+.singolo-lead > .position-absolute [class*="bottoncino-verde"]:hover {
+  background: linear-gradient(135deg, rgba(97, 187, 45, 0.95) 0%, rgba(97, 187, 45, 1) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 
+              0 2px 4px rgba(0, 0, 0, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Bottoncino rosso - mantiene il rosso originale più vivido */
+.singolo-lead > .position-absolute .bottoncino-rosso,
+.singolo-lead > .position-absolute [class*="bottoncino-rosso"] {
+  background: linear-gradient(135deg, rgba(187, 45, 59, 0.85) 0%, rgba(187, 45, 59, 0.9) 100%) !important;
+}
+
+.singolo-lead > .position-absolute .bottoncino-rosso:hover,
+.singolo-lead > .position-absolute [class*="bottoncino-rosso"]:hover {
+  background: linear-gradient(135deg, rgba(187, 45, 59, 0.95) 0%, rgba(187, 45, 59, 1) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 
+              0 2px 4px rgba(0, 0, 0, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Bottoncino arancione - mantiene l'arancione originale più vivido */
+.singolo-lead > .position-absolute .bottoncino-arancione,
+.singolo-lead > .position-absolute [class*="bottoncino-arancione"] {
+  background: linear-gradient(135deg, rgba(255, 148, 23, 0.85) 0%, rgba(255, 148, 23, 0.9) 100%) !important;
+}
+
+.singolo-lead > .position-absolute .bottoncino-arancione:hover,
+.singolo-lead > .position-absolute [class*="bottoncino-arancione"]:hover {
+  background: linear-gradient(135deg, rgba(255, 148, 23, 0.95) 0%, rgba(255, 148, 23, 1) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 
+              0 2px 4px rgba(0, 0, 0, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Btn-brand - mantiene il blu originale più vivido */
+.singolo-lead > .position-absolute .btn-brand,
+.singolo-lead > .position-absolute [class*="btn-brand"] {
+  background: linear-gradient(135deg, rgba(0, 71, 178, 0.85) 0%, rgba(0, 71, 178, 0.9) 100%) !important;
+}
+
+.singolo-lead > .position-absolute .btn-brand:hover,
+.singolo-lead > .position-absolute [class*="btn-brand"]:hover {
+  background: linear-gradient(135deg, rgba(0, 71, 178, 0.95) 0%, rgba(0, 71, 178, 1) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 
+              0 2px 4px rgba(0, 0, 0, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Background transparent per .stato */
+.stato {
+  background: transparent !important;
+}
+
+.stato > .py-2 {
+  background: transparent !important;
+}
+
+/* Background transparent per .singolo-lead > .accordion-item */
+.singolo-lead > .accordion-item {
+  background: transparent !important;
+}
+
+/* Glassmorphism per tutti i bottoncini - mantengono i colori originali più vividi */
+[class*="bottoncino-"] {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 
+              0 1px 3px rgba(0, 0, 0, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+[class*="bottoncino-"]:hover,
+[class*="bottoncino-"]:active {
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 
+              0 2px 4px rgba(0, 0, 0, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Bottoncino verde - stesso identico colore di .btn-verde */
+.bottoncino-verde,
+.bottoncino-verde:visited {
+  background: linear-gradient(135deg, rgba(67, 200, 47, 0.85) 0%, rgba(76, 175, 80, 0.9) 100%) !important;
+}
+
+.bottoncino-verde:hover,
+.bottoncino-verde:active {
+  background: linear-gradient(135deg, rgba(67, 200, 47, 0.95) 0%, rgba(76, 175, 80, 1) 100%) !important;
+}
+
+/* Bottoncino rosso - mantiene il rosso originale più vivido */
+.bottoncino-rosso,
+.bottoncino-rosso:visited {
+  background: linear-gradient(135deg, rgba(187, 45, 59, 0.85) 0%, rgba(187, 45, 59, 0.9) 100%) !important;
+}
+
+.bottoncino-rosso:hover,
+.bottoncino-rosso:active {
+  background: linear-gradient(135deg, rgba(187, 45, 59, 0.95) 0%, rgba(187, 45, 59, 1) 100%) !important;
+}
+
+/* Bottoncino arancione - mantiene l'arancione originale più vivido */
+.bottoncino-arancione,
+.bottoncino-arancione:visited {
+  background: linear-gradient(135deg, rgba(255, 148, 23, 0.85) 0%, rgba(255, 148, 23, 0.9) 100%) !important;
+}
+
+.bottoncino-arancione:hover,
+.bottoncino-arancione:active {
+  background: linear-gradient(135deg, rgba(255, 148, 23, 0.95) 0%, rgba(255, 148, 23, 1) 100%) !important;
+}
+
+/* Bottoncino brand - mantiene il blu originale più vivido */
+.bottoncino-brand,
+.bottoncino-brand:visited {
+  background: linear-gradient(135deg, rgba(0, 71, 178, 0.85) 0%, rgba(0, 71, 178, 0.9) 100%) !important;
+}
+
+.bottoncino-brand:hover,
+.bottoncino-brand:active {
+  background: linear-gradient(135deg, rgba(0, 71, 178, 0.95) 0%, rgba(0, 71, 178, 1) 100%) !important;
+}
+
+/* Bottoncino giallo - mantiene il giallo originale più vivido */
+.bottoncino-giallo,
+.bottoncino-giallo:visited {
+  background: linear-gradient(135deg, rgba(236, 169, 0, 0.85) 0%, rgba(236, 169, 0, 0.9) 100%) !important;
+}
+
+.bottoncino-giallo:hover,
+.bottoncino-giallo:active {
+  background: linear-gradient(135deg, rgba(236, 169, 0, 0.95) 0%, rgba(236, 169, 0, 1) 100%) !important;
+}
+
+/* Bottoncino grigio - mantiene il grigio originale più vivido */
+.bottoncino-grigio,
+.bottoncino-grigio:visited {
+  background: linear-gradient(135deg, rgba(212, 212, 212, 0.85) 0%, rgba(212, 212, 212, 0.9) 100%) !important;
+}
+
+.bottoncino-grigio:hover,
+.bottoncino-grigio:active {
+  background: linear-gradient(135deg, rgba(212, 212, 212, 0.95) 0%, rgba(212, 212, 212, 1) 100%) !important;
+}
+
+/* Bottoncino wa (WhatsApp) - mantiene il verde WhatsApp originale più vivido */
+.bottoncino-wa,
+.bottoncino-wa:visited {
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.85) 0%, rgba(37, 211, 102, 0.9) 100%) !important;
+}
+
+.bottoncino-wa:hover,
+.bottoncino-wa:active {
+  background: linear-gradient(135deg, rgba(37, 211, 102, 0.95) 0%, rgba(37, 211, 102, 1) 100%) !important;
+}
+
+/* Glassmorphism per .table-responsive */
+.table-responsive {
+  background: rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1),
+              0 2px 4px rgba(0, 0, 0, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  overflow: hidden;
+}
+
+/* Glassmorphism per .bg-ev-giallo */
+.bg-ev-giallo {
+  background: rgba(250, 255, 150, 0.7) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1),
+              0 2px 4px rgba(0, 0, 0, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Glassmorphism per .modal-dialog */
+/* .modal-dialog {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2),
+              0 4px 16px rgba(0, 0, 0, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+  transition: all 0.3s ease;
+} */
+
+/* Glassmorphism per .modal-content */
+.modal-content {
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15),
+              0 4px 8px rgba(0, 0, 0, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transition: all 0.3s ease;
+}
+
+/* .btn-grigio con effetto glassmorphism semplificato */
+.btn-grigio,
+.btn-grigio:visited {
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(142, 142, 142, 0.85) 0%, rgba(142, 142, 142, 0.9) 100%) !important; /* Grigio originale più vivido */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 100px;
+  padding: 4px 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 
+              0 1px 3px rgba(0, 0, 0, 0.1),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Effetto hover per .btn-grigio */
+.btn-grigio:hover,
+.btn-grigio:active {
+  color: #ffffff !important;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(142, 142, 142, 0.95) 0%, rgba(142, 142, 142, 1) 100%) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 100px;
+  padding: 4px 16px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 
+              0 2px 4px rgba(0, 0, 0, 0.15),
+              inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Effetto focus per accessibilità */
+.btn-grigio:focus {
+  outline: 2px solid rgba(142, 142, 142, 0.7);
+  outline-offset: 2px;
+}
+
+/* Stile per l'elenco partecipanti nel titolo chat */
+#titoloChat small {
+  color: #888888;
+}
+
